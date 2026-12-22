@@ -1,16 +1,12 @@
 CREATE TABLE "EscrowLedger" (
     "id" TEXT PRIMARY KEY,
     "action" TEXT NOT NULL,
+    "vendorUserId" TEXT,
+    "grossAmount" DECIMAL(10,2),
+    "platformCommissionAmount" DECIMAL(10,2),
+    "vendorNetAmount" DECIMAL(10,2),
     "createdAt" TIMESTAMP NOT NULL DEFAULT now()
 );
-
-
--- AlterTable
-ALTER TABLE "EscrowLedger"
-ADD COLUMN "vendorUserId" TEXT,
-ADD COLUMN "grossAmount" DECIMAL(10,2),
-ADD COLUMN "platformCommissionAmount" DECIMAL(10,2),
-ADD COLUMN "vendorNetAmount" DECIMAL(10,2);
 
 -- CreateIndex
 CREATE INDEX "EscrowLedger_vendorUserId_idx" ON "EscrowLedger"("vendorUserId");
